@@ -120,6 +120,7 @@ class PatientInfo(StrictModel):
 class MedicalSummary(StrictModel):
     """Top-level ER-ready structured summary for one patient."""
 
+    demo_notice: Optional[str] = None
     patient: PatientInfo = Field(default_factory=PatientInfo)
     conditions: list[Condition] = Field(default_factory=list)
     medications: list[Medication] = Field(default_factory=list)
