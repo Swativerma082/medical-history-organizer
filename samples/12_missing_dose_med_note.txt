@@ -1,0 +1,14 @@
+OAKRIDGE COMMUNITY CLINIC - MEDICATION RECONCILIATION SHEET
+Patient: Arthur Pendelton | Age: 74 | Sex: M
+Reviewed By: Nurse Hannah Cho, RN
+
+ACTIVE CONDITIONS:
+- Type 2 Diabetes Mellitus
+- Hypertension
+
+MEDICATIONS REPORTED BY PATIENT:
+- Lisinopril: take once daily for blood pressure (DOSE NOT DOCUMENTED - patient unsure of mg strength)
+- Clopidogrel 75 mg: once daily (blood thinner)
+
+ALLERGIES:
+- Penicillin: Severe hives and throat swelling

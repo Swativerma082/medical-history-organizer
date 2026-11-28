@@ -1,0 +1,114 @@
+{
+  "patient": {
+    "name": "Arthur Pendelton",
+    "age": 74,
+    "sex": "M"
+  },
+  "conditions": [
+    {
+      "name": "Coronary Artery Disease",
+      "status": "active",
+      "diagnosed_date": "2023-06-14",
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Coronary Artery Disease (Active, diagnosed 2023-06-14)",
+      "needs_review": false
+    },
+    {
+      "name": "Type 2 Diabetes Mellitus",
+      "status": "active",
+      "diagnosed_date": "2016-04-10",
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Type 2 Diabetes Mellitus (Active, diagnosed 2016-04-10)",
+      "needs_review": false
+    },
+    {
+      "name": "Hypertension",
+      "status": "active",
+      "diagnosed_date": null,
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Hypertension (Active)",
+      "needs_review": false
+    }
+  ],
+  "medications": [
+    {
+      "name": "Clopidogrel",
+      "dose": "75 mg",
+      "frequency": "once daily",
+      "start_date": "2023-06-14",
+      "prescriber": "Dr. Priya Nair",
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Clopidogrel 75 mg once daily (Start: 2023-06-14, Prescriber: Dr. Priya Nair)",
+      "needs_review": false
+    },
+    {
+      "name": "Aspirin",
+      "dose": "81 mg",
+      "frequency": "once daily",
+      "start_date": "2023-06-14",
+      "prescriber": "Dr. Priya Nair",
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Aspirin 81 mg once daily (Start: 2023-06-14, Prescriber: Dr. Priya Nair)",
+      "needs_review": false
+    },
+    {
+      "name": "Metformin",
+      "dose": "500 mg",
+      "frequency": "twice daily",
+      "start_date": null,
+      "prescriber": null,
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Metformin 500 mg twice daily (continue home regimen)",
+      "needs_review": false
+    }
+  ],
+  "allergies": [
+    {
+      "substance": "Penicillin",
+      "reaction": "Anaphylaxis (facial swelling and hives)",
+      "severity": "severe",
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Penicillin: Anaphylaxis (facial swelling and hives) - SEVERE.",
+      "needs_review": false
+    }
+  ],
+  "procedures": [
+    {
+      "name": "Drug-eluting coronary stent placement (LAD)",
+      "date": "2023-06-14",
+      "notes": "Uncomplicated percutaneous coronary intervention at Maplebrook General Hospital.",
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Drug-eluting coronary stent placement (LAD) on 2023-06-14.",
+      "needs_review": false
+    }
+  ],
+  "lab_results": [],
+  "critical_flags": [
+    {
+      "label": "Severe Penicillin Allergy",
+      "reason": "Documented anaphylaxis (facial swelling and hives); avoid all penicillins.",
+      "severity": "high",
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "Penicillin: Anaphylaxis (facial swelling and hives) - SEVERE. Avoid all penicillins.",
+      "needs_review": false
+    },
+    {
+      "label": "On Blood Thinner (Dual Antiplatelet Therapy)",
+      "reason": "Taking Clopidogrel 75 mg and Aspirin 81 mg daily after LAD stent; elevated bleeding risk.",
+      "severity": "high",
+      "confidence": "high",
+      "source_document": "03_discharge_summary.txt",
+      "source_quote": "On Blood Thinner (Dual Antiplatelet Therapy): Clopidogrel 75 mg + Aspirin 81 mg daily.",
+      "needs_review": false
+    }
+  ]
+}

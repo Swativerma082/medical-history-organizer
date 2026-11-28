@@ -1,0 +1,18 @@
+OAKRIDGE COMMUNITY PHARMACY - PRESCRIPTION RECORD
+Date Issued: 2026-10-05
+Patient: Arthur Pendelton | Age: 74 | Sex: M
+Prescriber: Dr. Thomas Albright, MD (Maplebrook Primary Care)
+
+ALLERGIES ON FILE: Penicillin (Severe - hives and facial swelling)
+
+1. Metformin HCl 500 mg Tablet
+   Sig: Take 1 tablet by mouth twice daily with meals.
+   Start Date: 2021-03-15 | Refills: 3
+
+2. Clopidogrel 75 mg Tablet (Blood Thinner)
+   Sig: Take 1 tablet by mouth once daily. Do not stop without cardiology approval.
+   Start Date: 2023-06-14 | Prescriber: Dr. Priya Nair, MD | Refills: 5
+
+3. Aspirin 81 mg Enteric-Coated Tablet
+   Sig: Take 1 tablet by mouth once daily.
+   Start Date: 2023-06-14 | Prescriber: Dr. Priya Nair, MD

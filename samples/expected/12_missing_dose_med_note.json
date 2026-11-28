@@ -1,0 +1,84 @@
+{
+  "patient": {
+    "name": "Arthur Pendelton",
+    "age": 74,
+    "sex": "M"
+  },
+  "conditions": [
+    {
+      "name": "Type 2 Diabetes Mellitus",
+      "status": "active",
+      "diagnosed_date": null,
+      "confidence": "high",
+      "source_document": "12_missing_dose_med_note.txt",
+      "source_quote": "Type 2 Diabetes Mellitus",
+      "needs_review": false
+    },
+    {
+      "name": "Hypertension",
+      "status": "active",
+      "diagnosed_date": null,
+      "confidence": "high",
+      "source_document": "12_missing_dose_med_note.txt",
+      "source_quote": "Hypertension",
+      "needs_review": false
+    }
+  ],
+  "medications": [
+    {
+      "name": "Lisinopril",
+      "dose": null,
+      "frequency": "once daily",
+      "start_date": null,
+      "prescriber": null,
+      "confidence": "medium",
+      "source_document": "12_missing_dose_med_note.txt",
+      "source_quote": "Lisinopril: take once daily for blood pressure (DOSE NOT DOCUMENTED - patient unsure of mg strength)",
+      "needs_review": true
+    },
+    {
+      "name": "Clopidogrel",
+      "dose": "75 mg",
+      "frequency": "once daily",
+      "start_date": null,
+      "prescriber": null,
+      "confidence": "high",
+      "source_document": "12_missing_dose_med_note.txt",
+      "source_quote": "Clopidogrel 75 mg: once daily (blood thinner)",
+      "needs_review": false
+    }
+  ],
+  "allergies": [
+    {
+      "substance": "Penicillin",
+      "reaction": "Severe hives and throat swelling",
+      "severity": "severe",
+      "confidence": "high",
+      "source_document": "12_missing_dose_med_note.txt",
+      "source_quote": "Penicillin: Severe hives and throat swelling",
+      "needs_review": false
+    }
+  ],
+  "procedures": [],
+  "lab_results": [],
+  "critical_flags": [
+    {
+      "label": "Severe Penicillin Allergy",
+      "reason": "Severe hives and throat swelling reported with penicillin.",
+      "severity": "high",
+      "confidence": "high",
+      "source_document": "12_missing_dose_med_note.txt",
+      "source_quote": "Penicillin: Severe hives and throat swelling",
+      "needs_review": false
+    },
+    {
+      "label": "On Blood Thinner (Clopidogrel)",
+      "reason": "Patient takes Clopidogrel 75 mg once daily; bleeding risk in ER care.",
+      "severity": "high",
+      "confidence": "high",
+      "source_document": "12_missing_dose_med_note.txt",
+      "source_quote": "Clopidogrel 75 mg: once daily (blood thinner)",
+      "needs_review": false
+    }
+  ]
+}

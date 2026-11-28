@@ -1,0 +1,13 @@
+PINECREST DIAGNOSTIC LABS - FINAL REPORT
+Collection Date: 2026-10-12
+Patient: Arthur Pendelton | Age: 74 | Sex: M
+Ordering Physician: Dr. Thomas Albright, MD
+
+RESULTS:
+- HbA1c: 7.8 % (Ref: 4.0-5.6) [HIGH]
+- Fasting Glucose: 154 mg/dL (Ref: 70-99) [HIGH]
+- Serum Creatinine: 1.1 mg/dL (Ref: 0.7-1.3) [NORMAL]
+- Platelets: 215 10^3/uL (Ref: 150-400) [NORMAL]
+- LDL Cholesterol: 88 mg/dL (Ref: <100) [NORMAL]
+
+Lab Director: Dr. Samuel Okafor, MD

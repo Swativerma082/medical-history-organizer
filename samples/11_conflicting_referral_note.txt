@@ -1,0 +1,14 @@
+MAPLEBROOK PRIMARY CARE - SPECIALIST REFERRAL LETTER
+Date: 2026-09-14
+Patient: Arthur Pendelton | Age: 74 | Sex: M
+From: Dr. Thomas Albright, MD | To: Pinecrest Ophthalmology
+
+REASON FOR REFERRAL: Annual diabetic retinal screening (Type 2 Diabetes).
+
+PAST MEDICAL HISTORY SUMMARY:
+- Type 2 Diabetes Mellitus
+- Hypertension
+- Coronary Artery Disease: Note states patient underwent LAD coronary stent
+  placement on 2023-09-02 (CONFLICTS with discharge summary date 2023-06-14).
+- Medications: Clopidogrel 75 mg daily, Aspirin 81 mg daily, Metformin 500 mg BID.
+- Allergy: Penicillin (severe anaphylaxis).

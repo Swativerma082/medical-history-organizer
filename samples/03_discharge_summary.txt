@@ -1,0 +1,24 @@
+MAPLEBROOK GENERAL HOSPITAL - DISCHARGE SUMMARY
+Discharge Date: 2023-06-17
+Patient: Arthur Pendelton | Age: 74 | Sex: M
+Attending Cardiologist: Dr. Priya Nair, MD
+
+PRIMARY DIAGNOSES:
+- Coronary Artery Disease (Active, diagnosed 2023-06-14)
+- Type 2 Diabetes Mellitus (Active, diagnosed 2016-04-10)
+- Hypertension (Active)
+
+HOSPITAL PROCEDURE:
+- Drug-eluting coronary stent placement (LAD) on 2023-06-14.
+  Notes: Uncomplicated percutaneous coronary intervention at Maplebrook General Hospital.
+
+DISCHARGE MEDICATIONS:
+- Clopidogrel 75 mg once daily (Start: 2023-06-14, Prescriber: Dr. Priya Nair)
+- Aspirin 81 mg once daily (Start: 2023-06-14, Prescriber: Dr. Priya Nair)
+- Metformin 500 mg twice daily (continue home regimen)
+
+ALLERGIES:
+- Penicillin: Anaphylaxis (facial swelling and hives) - SEVERE. Avoid all penicillins.
+
+CRITICAL ALERTS:
+- On Blood Thinner (Dual Antiplatelet Therapy): Clopidogrel 75 mg + Aspirin 81 mg daily.
