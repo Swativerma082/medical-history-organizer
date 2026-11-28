@@ -214,3 +214,28 @@ def to_plain_text(er: ERSummary) -> str:
     section("Source documents", er.source_documents)
     lines.append(er.disclaimer)
     return "\n".join(lines)
+def extract_files(
+    paths: Iterable[Path], *, use_cache: bool = True
+) -> tuple[list[MedicalSummary], list[ExtractionError]]:
+    """Extract every file and return the successes and failures separately."""
+    summaries: list[MedicalSummary] = []
+    failures: list[ExtractionError] = []
+    for path in paths:
+        result = extract_summary(path, use_cache=use_cache)
+        if isinstance(result, ExtractionError):
+            failures.append(result)
+        else:
+            summaries.append(result)
+    return summaries, failures
+
+
+def finalize_summary(merged: MedicalSummary, duplicate_warnings: list[str]) -> ERSummary:
+    """Build the final ER summary from an already merged (and reviewed) record.
+
+    Duplicate-therapy warnings must be found before merging, so they are
+    passed in and attached here.
+    """
+    er = build_er_summary([merged])
+    return er.model_copy(update={"duplicate_warnings": duplicate_warnings})
+    
+    

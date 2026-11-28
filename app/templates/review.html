@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Check these facts - Medical History Organizer{% endblock %}
+{% block content %}
+<h1>Check these facts</h1>
+<p>These items were unclear, had missing details, or conflicted between documents. For each one, choose what to do.
+    Anything left as "Leave flagged" stays marked "Needs review" in the summary.</p>
+<p>A medicine with no dose always stays flagged, because an unknown dose is never safe to assume.</p>
+
+{% if failures %}
+<section aria-labelledby="fail-h" class="notice">
+    <h2 id="fail-h">Documents that could not be processed</h2>
+    <ul>
+        {% for f in failures %}
+        <li><strong>{{ f.source_document }}</strong>: {{ f.error }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<form method="post" action="{{ url_for('finish_review', token=token) }}">
+    {% for item in items %}
+    <fieldset class="review-item">
+        <legend>{{ item.kind }}: {{ item.label }}</legend>
+        <p><strong>Why it is flagged:</strong> {{ item.reason }}</p>
+        <p class="source">Source: {{ item.source }}{% if item.quote %} - &ldquo;{{ item.quote }}&rdquo;{% endif %}</p>
+
+        {% if item.is_medication %}
+        <div class="field">
+            <label for="dose-{{ item.key }}">Dose (optional; only type it if you can see it in the original
+                document)</label>
+            <input type="text" id="dose-{{ item.key }}" name="dose-{{ item.key }}" maxlength="60" autocomplete="off">
+        </div>
+        {% endif %}
+
+        <div class="choice">
+            <input type="radio" id="{{ item.key }}-keep" name="decision-{{ item.key }}" value="keep" checked>
+            <label for="{{ item.key }}-keep">Leave flagged</label>
+        </div>
+        <div class="choice">
+            <input type="radio" id="{{ item.key }}-confirm" name="decision-{{ item.key }}" value="confirm">
+            <label for="{{ item.key }}-confirm">Confirmed correct</label>
+        </div>
+        <div class="choice">
+            <input type="radio" id="{{ item.key }}-remove" name="decision-{{ item.key }}" value="remove">
+            <label for="{{ item.key }}-remove">Remove this item</label>
+        </div>
+    </fieldset>
+    {% endfor %}
+    <button type="submit">Build summary</button>
+</form>
+{% endblock %}

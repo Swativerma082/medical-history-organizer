@@ -20,6 +20,10 @@
 {% else %}
 <h1>Emergency summary</h1>
 <p class="patient">{{ er.patient_line() }}</p>
+{% if confirmed or removed %}
+<p class="banner" role="note">You reviewed this summary: {{ confirmed }} item(s) confirmed by you, {{ removed }}
+    removed.</p>
+{% endif %}
 {% if er.demo_notice %}<p class="banner" role="note">{{ er.demo_notice }}</p>{% endif %}
 
 <section aria-labelledby="flags-h">

@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Build an emergency summary</h1>
-<p>Choose one or more sample documents. All are invented; no real patient data is used.</p>
+<p>Choose sample documents, upload your own, or both. Use invented data only.</p>
 
 {% if message %}
-<p class="error" role="alert">{{ message }}</p>
+<p class="error" role="alert" id="form-message" tabindex="-1">{{ message }}</p>
 {% endif %}
 
-<form method="post" action="{{ url_for('build_summary') }}">
+<form method="post" action="{{ url_for('build_summary') }}" enctype="multipart/form-data">
     <fieldset>
-        <legend>Sample documents</legend>
+        <legend>Sample documents (all invented)</legend>
         {% for name in files %}
         <div class="choice">
             <input type="checkbox" id="file-{{ loop.index }}" name="files" value="{{ name }}">
@@ -19,6 +19,27 @@
         <p>No sample documents found. Run <code>python scripts/generate_samples.py</code> first.</p>
         {% endfor %}
     </fieldset>
-    <button type="submit">Build summary</button>
+
+    <fieldset>
+        <legend>Upload your own documents</legend>
+        <p id="upload-help">Up to 6 files: .txt, .md, .png or .jpg, 2 MB each. Files are checked, used once and never
+            stored.</p>
+        {% if demo %}
+        <p>Demo mode: an uploaded file only works if its name matches a sample, for example 03_discharge_summary.txt.
+        </p>
+        {% endif %}
+        <label for="uploads">Choose files</label>
+        <input type="file" id="uploads" name="uploads" multiple accept=".txt,.md,.png,.jpg,.jpeg"
+            aria-describedby="upload-help">
+        {% if not demo %}
+        <div class="choice">
+            <input type="checkbox" id="consent" name="consent" value="yes">
+            <label for="consent">I understand uploaded files are sent to Google's Gemini service for processing, and I
+                confirm they contain no real patient information.</label>
+        </div>
+        {% endif %}
+    </fieldset>
+
+    <button type="submit">Continue</button>
 </form>
 {% endblock %}
