@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Emergency summary - Medical History Organizer{% endblock %}
+{% block content %}
+<p class="no-print"><a href="{{ url_for('index') }}">Back to documents</a></p>
+
+{% if failures %}
+<section aria-labelledby="fail-h" class="notice">
+    <h2 id="fail-h">Documents that could not be processed</h2>
+    <ul>
+        {% for f in failures %}
+        <li><strong>{{ f.source_document }}</strong>: {{ f.error }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if not er %}
+<h1>No summary could be built</h1>
+<p>None of the selected documents could be processed.</p>
+{% else %}
+<h1>Emergency summary</h1>
+<p class="patient">{{ er.patient_line() }}</p>
+{% if er.demo_notice %}<p class="banner" role="note">{{ er.demo_notice }}</p>{% endif %}
+
+<section aria-labelledby="flags-h">
+    <h2 id="flags-h">Critical flags</h2>
+    {% if er.critical_flags %}
+    <ul class="cards">
+        {% for f in er.critical_flags %}
+        <li class="card">
+            <strong>{{ f.label }}</strong>
+            <span class="badge sev-{{ f.severity or 'none' }}">{{ (f.severity or 'unrated')|title }} priority</span>
+            {% if f.needs_review %}<span class="badge review">Needs review</span>{% endif %}
+            <br>{{ f.reason }}
+            <span class="source">Source: {{ f.source_document }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}<p>No critical flags found.</p>{% endif %}
+</section>
+
+<section aria-labelledby="inter-h">
+    <h2 id="inter-h">Possible interactions</h2>
+    {% if er.interactions or er.duplicate_warnings %}
+    <ul class="cards">
+        {% for i in er.interactions %}
+        <li class="card">
+            <strong>{{ "Drug and allergy" if i.kind == "drug_allergy" else "Drug and drug" }}: {{ i.drugs|join(" + ")
+                }}</strong>
+            <span class="badge sev-{{ i.severity }}">{{ i.severity|title }} priority</span>
+            <br>{{ i.reason }} {{ i.advice }}
+        </li>
+        {% endfor %}
+        {% for w in er.duplicate_warnings %}
+        <li class="card">{{ w }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}<p>No possible interactions found by the built-in checks.</p>{% endif %}
+</section>
+
+<section aria-labelledby="allergy-h">
+    <h2 id="allergy-h">Allergies</h2>
+    {% if er.allergies %}
+    <table>
+        <caption class="visually-hidden">Documented allergies</caption>
+        <thead>
+            <tr>
+                <th scope="col">Substance</th>
+                <th scope="col">Reaction</th>
+                <th scope="col">Severity</th>
+                <th scope="col">Source</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in er.allergies %}
+            <tr>
+                <th scope="row">{{ a.substance }}</th>
+                <td>{{ a.reaction or "not stated" }}</td>
+                <td>{{ a.severity or "not stated" }}</td>
+                <td>{{ a.source_document }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p>None found.</p>{% endif %}
+</section>
+
+<section aria-labelledby="med-h">
+    <h2 id="med-h">Medications</h2>
+    {% if er.medications %}
+    <table>
+        <caption class="visually-hidden">Medications</caption>
+        <thead>
+            <tr>
+                <th scope="col">Medicine</th>
+                <th scope="col">Dose</th>
+                <th scope="col">How often</th>
+                <th scope="col">Source</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in er.medications %}
+            <tr>
+                <th scope="row">{{ m.name }}{% if m.needs_review %} <span class="badge review">Needs review</span>{%
+                    endif %}</th>
+                <td>{{ m.dose or "dose not stated" }}</td>
+                <td>{{ m.frequency or "not stated" }}</td>
+                <td>{{ m.source_document }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p>None found.</p>{% endif %}
+</section>
+
+<section aria-labelledby="cond-h">
+    <h2 id="cond-h">Conditions and procedures</h2>
+    {% if er.conditions or er.procedures %}
+    <ul>
+        {% for c in er.conditions %}<li>{{ c.name }} ({{ c.status }})</li>{% endfor %}
+        {% for p in er.procedures %}<li>{{ p.name }}: {{ p.date or "date not stated" }}</li>{% endfor %}
+    </ul>
+    {% else %}<p>None found.</p>{% endif %}
+</section>
+
+<section aria-labelledby="lab-h">
+    <h2 id="lab-h">Lab results</h2>
+    {% if er.lab_results %}
+    <table>
+        <caption class="visually-hidden">Lab results</caption>
+        <thead>
+            <tr>
+                <th scope="col">Test</th>
+                <th scope="col">Value</th>
+                <th scope="col">Reference range</th>
+                <th scope="col">Flag</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in er.lab_results %}
+            <tr>
+                <th scope="row">{{ r.test }}</th>
+                <td>{{ r.value }} {{ r.unit or "" }}</td>
+                <td>{{ r.reference_range or "not stated" }}</td>
+                <td>{{ r.flag or "" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p>None found.</p>{% endif %}
+</section>
+
+<section aria-labelledby="review-h">
+    <h2 id="review-h">Needs review</h2>
+    {% if er.review_items %}
+    <ul>{% for item in er.review_items %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% else %}<p>Nothing is flagged for review.</p>{% endif %}
+</section>
+
+<section aria-labelledby="src-h">
+    <h2 id="src-h">Source documents</h2>
+    <ul>{% for s in er.source_documents %}<li>{{ s }}</li>{% endfor %}</ul>
+</section>
+
+<p class="disclaimer">{{ er.disclaimer }}</p>
+
+<div class="no-print">
+    <button type="button" id="print-button">Print this summary</button>
+    <details>
+        <summary>Show as plain text</summary>
+        <pre>{{ text }}</pre>
+    </details>
+</div>
+{% endif %}
+{% endblock %}
