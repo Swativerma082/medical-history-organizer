@@ -274,7 +274,7 @@ def test_non_retryable_errors_do_not_retry(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """400/401/403/404 never retry and never leak secrets."""
-    fake_secret = "AIzaFakeSecretKeyNeverPrint123"
+    fake_secret = "fake-key-for-tests"
     api_error = errors.APIError(
         status_code,
         {"error": {"message": f"Failure with {fake_secret}"}},
