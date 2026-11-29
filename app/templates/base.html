@@ -11,19 +11,38 @@
 
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="site-header">
-        <p class="brand">Medical History Organizer</p>
-        <p class="tagline">Messy records in, a clear and verified emergency summary out.</p>
-    </header>
-    {% if demo %}
-    <p class="banner" role="status">Demo mode is on: results come from saved sample answers, not a live Gemini call.</p>
-    {% endif %}
-    <main id="main" tabindex="-1">
-        {% block content %}{% endblock %}
-    </main>
-    <footer class="site-footer">
-        <p>Uses invented sample data only. Supports clinicians; not medical advice.</p>
-    </footer>
+    <div class="app">
+        <nav class="rail no-print" aria-label="Main">
+            <div class="rail-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                    <path
+                        d="M12 20.5s-7.5-4.7-9.4-9.3A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 9.4 4.8c-1.9 4.6-9.4 9.3-9.4 9.3z" />
+                </svg>
+            </div>
+            <a href="{{ url_for('index') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>New summary</span>
+            </a>
+        </nav>
+        <div class="content">
+            <header class="site-header">
+                <p class="brand">Medical History Organizer</p>
+                <p class="tagline">Messy records in, a clear and verified emergency summary out.</p>
+            </header>
+            {% if demo %}
+            <p class="banner" role="status">Demo mode is on: results come from saved sample answers, not a live Gemini
+                call.</p>
+            {% endif %}
+            <main id="main" tabindex="-1">
+                {% block content %}{% endblock %}
+            </main>
+            <footer class="site-footer">
+                <p>Uses invented sample data only. Supports clinicians; not medical advice.</p>
+            </footer>
+        </div>
+    </div>
 </body>
 
 </html>

@@ -25,6 +25,16 @@
     removed.</p>
 {% endif %}
 {% if er.demo_notice %}<p class="banner" role="note">{{ er.demo_notice }}</p>{% endif %}
+<div class="tiles" role="group" aria-label="At a glance">
+    <div class="tile tile-flags"><span class="tile-num">{{ er.critical_flags|length }}</span><span
+            class="tile-label">Critical flags</span></div>
+    <div class="tile tile-meds"><span class="tile-num">{{ er.medications|length }}</span><span
+            class="tile-label">Medications</span></div>
+    <div class="tile tile-allergy"><span class="tile-num">{{ er.allergies|length }}</span><span
+            class="tile-label">Allergies</span></div>
+    <div class="tile tile-review"><span class="tile-num">{{ er.review_items|length }}</span><span
+            class="tile-label">Needs review</span></div>
+</div>
 
 <section aria-labelledby="flags-h">
     <h2 id="flags-h">Critical flags</h2>
@@ -130,27 +140,16 @@
 <section aria-labelledby="lab-h">
     <h2 id="lab-h">Lab results</h2>
     {% if er.lab_results %}
-    <table>
-        <caption class="visually-hidden">Lab results</caption>
-        <thead>
-            <tr>
-                <th scope="col">Test</th>
-                <th scope="col">Value</th>
-                <th scope="col">Reference range</th>
-                <th scope="col">Flag</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for r in er.lab_results %}
-            <tr>
-                <th scope="row">{{ r.test }}</th>
-                <td>{{ r.value }} {{ r.unit or "" }}</td>
-                <td>{{ r.reference_range or "not stated" }}</td>
-                <td>{{ r.flag or "" }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <ul class="lab-grid">
+        {% for r in er.lab_results %}
+        <li class="lab-card">
+            <span class="lab-name">{{ r.test }}</span>
+            <span class="lab-value">{{ r.value }} {{ r.unit or "" }}</span>
+            <span class="lab-range">Reference: {{ r.reference_range or "not stated" }}</span>
+            {% if r.flag %}<span class="badge sev-moderate">{{ r.flag }}</span>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
     {% else %}<p>None found.</p>{% endif %}
 </section>
 

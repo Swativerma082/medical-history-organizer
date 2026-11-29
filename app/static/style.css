@@ -1,27 +1,37 @@
 :root {
-    --bg: #ffffff;
-    --text: #1a1a1a;
-    --muted: #4a4a4a;
-    --border: #c8ccd0;
-    --accent: #0b5cad;
-    --card: #f6f8fa;
-    --high-bg: #fde8e8;
+    --bg: #eceafe;
+    --surface: #ffffff;
+    --text: #1d1b3a;
+    --muted: #55527a;
+    --border: #d9d6f5;
+    --accent: #4f46e5;
+    --on-accent: #ffffff;
+    --card: #f6f5ff;
+    --rail: #4f46e5;
+    --on-rail: #ffffff;
+    --shadow: 0 4px 18px rgba(79, 70, 229, 0.12);
+    --high-bg: #fde4e4;
     --high-text: #8a1111;
-    --mod-bg: #fff4d6;
+    --mod-bg: #fff1cc;
     --mod-text: #6b4600;
-    --review-bg: #e6f0ff;
+    --review-bg: #e3ebff;
     --review-text: #0a3c7a;
     color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #14171a;
-        --text: #eef0f2;
-        --muted: #b8bec4;
-        --border: #3a4046;
-        --accent: #7db8ff;
-        --card: #1d2227;
+        --bg: #12112a;
+        --surface: #1c1b3a;
+        --text: #eceaff;
+        --muted: #b9b6e0;
+        --border: #34325f;
+        --accent: #9a95ff;
+        --on-accent: #0f0e26;
+        --card: #232248;
+        --rail: #2b2780;
+        --on-rail: #ffffff;
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
         --high-bg: #4a1717;
         --high-text: #ffd0d0;
         --mod-bg: #4a3a10;
@@ -39,20 +49,85 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 1.05rem/1.55 system-ui, sans-serif;
+    font: 1.05rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a {
+    color: var(--accent);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Layout: icon rail on the left, content on the right */
+.app {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    min-height: 100vh;
+}
+
+.content {
+    min-width: 0;
+}
+
+.rail {
+    background: var(--rail);
+    color: var(--on-rail);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 0.5rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.rail-logo svg,
+.rail a svg {
+    width: 1.8rem;
+    height: 1.8rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rail a {
+    color: var(--on-rail);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 12px;
+}
+
+.rail a:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.rail a:focus-visible {
+    outline: 3px solid var(--on-rail);
 }
 
 main,
 .site-header,
 .site-footer {
-    max-width: 60rem;
+    max-width: 62rem;
     margin: 0 auto;
     padding: 1rem 1.25rem;
 }
 
 .brand {
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     margin: 0;
 }
 
@@ -67,21 +142,12 @@ main,
     font-size: 0.9rem;
 }
 
-a {
-    color: var(--accent);
-}
-
-:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 2px;
-}
-
 .skip-link {
     position: absolute;
     left: -999px;
     top: 0;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     padding: 0.5rem 1rem;
 }
 
@@ -98,27 +164,97 @@ a {
     clip: rect(0 0 0 0);
 }
 
+/* Cards */
+main>section,
+fieldset {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+}
+
+fieldset legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 0.75rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+fieldset legend+* {
+    clear: both;
+}
+
+
+h1 {
+    font-size: 1.7rem;
+    margin: 0.5rem 0;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-top: 0;
+}
+
 .banner,
 .notice,
 .error {
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 12px;
     padding: 0.6rem 0.9rem;
     margin: 0.75rem auto;
-    max-width: 58rem;
-    background: var(--card);
+    max-width: 60rem;
+    background: var(--surface);
 }
 
 .error {
     border-color: var(--high-text);
 }
 
-fieldset {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    margin-bottom: 1rem;
+/* At-a-glance tiles */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0;
 }
 
+.tile {
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 0.9rem 1rem;
+    border-left: 6px solid var(--accent);
+}
+
+.tile-num {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tile-label {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.tile-flags {
+    border-left-color: #d64545;
+}
+
+.tile-allergy {
+    border-left-color: #d99a00;
+}
+
+.tile-review {
+    border-left-color: #2f6fdf;
+}
+
+/* Forms */
 .choice {
     padding: 0.25rem 0;
 }
@@ -129,31 +265,62 @@ fieldset {
     margin-right: 0.5rem;
 }
 
+.field {
+    margin: 0.6rem 0;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 0.5rem 0 1rem;
+    max-width: 100%;
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 24rem;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+}
+
 button {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border: 0;
-    border-radius: 6px;
-    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
     font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
 }
 
-@media (prefers-color-scheme: dark) {
-    button {
-        color: #0b1420;
-    }
+button:hover {
+    filter: brightness(1.08);
 }
 
+.review-item legend {
+    font-weight: 700;
+}
+
+/* Flag cards, badges, tables, labs */
 .cards {
     list-style: none;
     padding: 0;
+    margin: 0;
 }
 
 .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 12px;
     padding: 0.7rem 0.9rem;
     margin-bottom: 0.6rem;
 }
@@ -161,7 +328,7 @@ button {
 .badge {
     display: inline-block;
     font-size: 0.85rem;
-    padding: 0.1rem 0.5rem;
+    padding: 0.1rem 0.6rem;
     border-radius: 999px;
     border: 1px solid currentColor;
     margin-left: 0.4rem;
@@ -185,22 +352,55 @@ button {
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1rem;
 }
 
 th,
 td {
     text-align: left;
-    padding: 0.5rem;
+    padding: 0.55rem 0.5rem;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
+}
+
+.lab-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.7rem;
+}
+
+.lab-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.7rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    align-items: flex-start;
+}
+
+.lab-name {
+    font-weight: 600;
+}
+
+.lab-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.lab-range {
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
 pre {
     white-space: pre-wrap;
     background: var(--card);
     padding: 0.8rem;
-    border-radius: 6px;
+    border-radius: 10px;
 }
 
 .disclaimer {
@@ -209,8 +409,39 @@ pre {
     color: var(--muted);
 }
 
-@media print {
+/* Phones: the rail becomes a top bar */
+@media (max-width: 720px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
 
+    .rail {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Print: plain white page, no rail or shadows (must stay last) */
+@media print {
+    :root {
+        --bg: #fff;
+        --surface: #fff;
+        --text: #000;
+        --muted: #333;
+        --border: #999;
+        --card: #fff;
+        --high-bg: #fff;
+        --high-text: #000;
+        --mod-bg: #fff;
+        --mod-text: #000;
+        --review-bg: #fff;
+        --review-text: #000;
+    }
+
+    .rail,
     .no-print,
     .site-header,
     .site-footer,
@@ -218,45 +449,17 @@ pre {
         display: none;
     }
 
+    .app {
+        display: block;
+    }
+
     body {
         font-size: 10.5pt;
-        background: #fff;
-        color: #000;
     }
-}
 
-/* additions */
-input[type="file"] {
-    display: block;
-    margin: 0.5rem 0 1rem;
-    max-width: 100%;
-}
-
-.field {
-    margin: 0.6rem 0;
-}
-
-.field label {
-    display: block;
-    margin-bottom: 0.25rem;
-}
-
-input[type="text"] {
-    width: 100%;
-    max-width: 24rem;
-    padding: 0.5rem;
-    font-size: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--text);
-}
-
-.review-item {
-    margin-bottom: 1.2rem;
-}
-
-.review-item legend {
-    font-weight: 700;
-    padding: 0 0.4rem;
+    main>section,
+    .tile {
+        box-shadow: none;
+        break-inside: avoid;
+    }
 }
