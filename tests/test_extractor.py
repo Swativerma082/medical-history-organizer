@@ -111,7 +111,10 @@ def test_valid_response_parses() -> None:
     assert result.conditions[0].diagnosed_date == "2023-06-14"
     assert result.demo_notice is None
     assert len(client.models.calls) == 1
-    assert client.models.calls[0]["config"].response_schema is MedicalSummary
+    schema = client.models.calls[0]["config"].response_json_schema
+    assert schema["title"] == "MedicalSummary"
+    assert "demo_notice" not in schema["properties"]
+    assert "additionalProperties" not in str(schema)
 
 
 def test_image_file_sends_image_part() -> None:
